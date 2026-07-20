@@ -304,27 +304,9 @@
     position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(75,89,64,0) 55%, rgba(31,42,30,0.28) 100%);
   }
-  .hero-photo-tag {
-    position: absolute;
-    bottom: 24px; right: -22px;
-    background: rgba(251,248,241,0.94);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: var(--ink);
-    padding: 13px 18px;
-    border-radius: var(--radius);
-    border: 1px solid rgba(31,42,30,0.08);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    box-shadow: 0 14px 30px rgba(31,42,30,0.16);
-    max-width: 208px;
-  }
   @media (max-width: 700px) {
-    .hero-photo-tag { bottom: 14px; right: 6px; font-size: 11px; padding: 11px 14px; max-width: 190px; }
     .hero-photo-frame { border-radius: 140px 140px 20px 20px; }
   }
-  .hero-photo-tag b { color: var(--clay); display: block; font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
 
   .energy-line { width: 100%; height: auto; display: block; }
   .energy-line path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease forwards 0.4s; }
@@ -567,7 +549,6 @@
         <div class="hero-photo-frame">
           <img src="hero.jpg" alt="Анна Петракова, нутрициолог">
         </div>
-        <div class="hero-photo-tag"><b>15+ лет</b>в бизнесе — сегодня веду клиентов к энергии и балансу</div>
       </div>
     </div>
   </div>
