@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна Петракова — Нутрициолог, специалист Аюрведы</title>
+<meta name="description" content="Интегративная нутрициология и Аюрведа для тех, кто привык достигать максимума. Персональная стратегия энергии, здоровья и долголетия.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --paper: #F1ECDF;
+    --card: #FBF8F1;
+    --ink: #1F2A1E;
+    --ink-soft: #4A5245;
+    --moss: #4B5940;
+    --moss-deep: #38432F;
+    --herb: #5C6A50;
+    --herb-deep: #4A5641;
+    --clay: #B5652D;
+    --clay-light: #D98A4F;
+    --gold: #A8823C;
+    --gold-bright: #F2DC9B;
+    --line: rgba(31,42,30,0.12);
+    --radius: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.65;
+    cursor: none;
+  }
+
+  @media (hover: none), (max-width: 900px) {
+    body { cursor: auto; }
+  }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ─── SCROLL PROGRESS ─── */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--moss), var(--clay));
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  #cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--clay);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: multiply;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(75,89,64,0.45);
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease, width 0.25s ease, height 0.25s ease, border-color 0.25s;
+  }
+  body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 14px; height: 14px; background: var(--moss); }
+  body:has(a:hover) #cursor-ring, body:has(button:hover) #cursor-ring { width: 50px; height: 50px; border-color: var(--clay); }
+  @media (hover: none), (max-width: 900px) {
+    #cursor, #cursor-ring { display: none; }
+  }
+
+  /* ─── LAYOUT HELPERS ─── */
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 22px; }
+  }
+  .section { padding: 120px 0; position: relative; }
+  @media (max-width: 700px) {
+    .section { padding: 76px 0; }
+  }
+  .section-dark { background: var(--herb); color: var(--paper); }
+  .section-card { background: var(--card); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 22px; height: 1px;
+    background: var(--gold);
+  }
+  .section-dark .eyebrow { color: var(--gold-bright); font-weight: 600; }
+  .section-dark .eyebrow::before { background: var(--gold-bright); height: 2px; }
+
+  .title-xl {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 4.6vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .title-lg {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.14;
+    margin-bottom: 18px;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 620px;
+  }
+  .section-dark .lede { color: rgba(241,236,223,0.72); }
+
+  [data-animate] { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  [data-animate].visible { opacity: 1; transform: translateY(0); }
+  [data-delay="1"] { transition-delay: 0.08s; }
+  [data-delay="2"] { transition-delay: 0.16s; }
+  [data-delay="3"] { transition-delay: 0.24s; }
+  [data-delay="4"] { transition-delay: 0.32s; }
+  [data-delay="5"] { transition-delay: 0.4s; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: none;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  @media (hover: none), (max-width: 900px) { .btn { cursor: pointer; } }
+
+  .btn-clay {
+    background: var(--clay);
+    color: var(--paper);
+  }
+  .btn-clay::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-clay:hover::after { left: 150%; }
+  .btn-clay:hover { background: var(--clay-light); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(181,101,45,0.32); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-outline:hover { border-color: var(--moss); background: rgba(75,89,64,0.06); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: rgba(241,236,223,0.08);
+    color: var(--paper);
+    border-color: rgba(241,236,223,0.28);
+  }
+  .btn-ghost:hover { background: rgba(241,236,223,0.16); border-color: var(--gold); transform: translateY(-2px); }
+
+  /* ─── HEADER ─── */
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+  }
+  @media (max-width: 700px) { .header { padding: 16px 20px; } }
+  .header.scrolled {
+    padding: 13px 40px;
+    background: rgba(241, 236, 223, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 1px 24px rgba(31,42,30,0.08);
+  }
+  @media (max-width: 700px) { .header.scrolled { padding: 13px 20px; } }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  .logo-mark:hover { transform: rotate(8deg) scale(1.08); }
+  .logo-name { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0.2px; }
+  .logo-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); margin-top: 1px; letter-spacing: 0.04em; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 0 90px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+    .hero { padding-top: 120px; }
+  }
+  .hero-title { margin: 0 0 22px; }
+  .hero-sub { margin-bottom: 30px; }
+  .hero-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .hero-fact {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+  }
+  .hero-fact::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    background: var(--clay);
+    border-radius: 50%;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-photo-col { position: relative; }
+  .hero-photo-frame {
+    position: relative;
+    border-radius: 220px 220px 24px 24px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    box-shadow: 0 30px 70px -20px rgba(31,42,30,0.35);
+    border: 1px solid rgba(31,42,30,0.08);
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 8s ease;
+  }
+  .hero-photo-frame:hover img { transform: scale(1.06); }
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(75,89,64,0) 55%, rgba(31,42,30,0.28) 100%);
+  }
+  .hero-photo-tag {
+    position: absolute;
+    bottom: 24px; right: -22px;
+    background: rgba(251,248,241,0.94);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    padding: 13px 18px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(31,42,30,0.08);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    box-shadow: 0 14px 30px rgba(31,42,30,0.16);
+    max-width: 208px;
+  }
+  @media (max-width: 700px) {
+    .hero-photo-tag { bottom: 14px; right: 6px; font-size: 11px; padding: 11px 14px; max-width: 190px; }
+    .hero-photo-frame { border-radius: 140px 140px 20px 20px; }
+  }
+  .hero-photo-tag b { color: var(--clay); display: block; font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+
+  .energy-line { width: 100%; height: auto; display: block; }
+  .energy-line path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease forwards 0.4s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* ─── PAIN LIST ─── */
+  .pain-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 52px; }
+  @media (max-width: 780px) { .pain-list { grid-template-columns: 1fr; } }
+  .pain-item {
+    display: flex;
+    gap: 16px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .pain-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--clay); flex-shrink: 0; padding-top: 3px; }
+  .pain-text { font-size: 16px; color: var(--ink-soft); }
+
+  /* ─── METHOD CARDS ─── */
+  .method-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .method-cred {
+    max-width: 360px;
+    font-size: 15px;
+    color: rgba(241,236,223,0.82);
+    border-left: 2px solid var(--gold-bright);
+    padding-left: 18px;
+  }
+  .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  @media (max-width: 900px) { .method-grid { grid-template-columns: 1fr; } }
+  .method-card {
+    background: rgba(255,253,247,0.09);
+    border: 1px solid rgba(241,236,223,0.2);
+    border-radius: var(--radius);
+    padding: 34px 30px;
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  }
+  .method-card:hover { transform: translateY(-6px); border-color: var(--gold); background: rgba(255,253,247,0.14); }
+  .method-mark { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--gold-bright); letter-spacing: 0.08em; margin-bottom: 18px; display: block; }
+  .method-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 21px; margin-bottom: 12px; }
+  .method-card p { font-size: 15px; color: rgba(241,236,223,0.7); }
+
+  /* ─── SYMPTOM TABLE ─── */
+  .symptom-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 50px; border-radius: var(--radius); overflow: hidden; }
+  @media (max-width: 900px) { .symptom-grid { grid-template-columns: repeat(2, 1fr); } }
+  .symptom-cell { background: var(--card); padding: 30px 24px; }
+  .symptom-cell .mono { font-size: 11.5px; color: var(--clay); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+  .symptom-cell p { font-size: 15px; color: var(--ink-soft); }
+
+  /* ─── PRICING ─── */
+  .price-list { margin-top: 50px; border-top: 1px solid var(--line); }
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s ease;
+  }
+  .price-row:hover { background: rgba(75,89,64,0.04); }
+  @media (max-width: 700px) {
+    .price-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+  }
+  .price-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; }
+  .price-desc { font-size: 14.5px; color: var(--ink-soft); margin-top: 4px; max-width: 480px; }
+  .price-value { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: var(--moss-deep); white-space: nowrap; }
+  .price-cta { font-size: 13px; }
+  .price-cta a { color: var(--clay); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--clay); }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; margin-top: 60px; }
+  .timeline-track {
+    position: absolute;
+    top: 17px; left: 0; right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  @media (max-width: 900px) { .timeline-track { display: none; } }
+  .timeline-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; position: relative; }
+  @media (max-width: 900px) { .timeline-steps { grid-template-columns: 1fr; gap: 0; } }
+  .timeline-step { position: relative; }
+  @media (max-width: 900px) {
+    .timeline-step { display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .timeline-step:first-child { border-top: none; }
+  }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--moss-deep);
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .timeline-step:hover .step-num { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+  .step-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 16.5px; margin-bottom: 8px; }
+  .step-desc { font-size: 14px; color: var(--ink-soft); }
+
+  /* ─── ABOUT ─── */
+  .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .about-photo-frame {
+    border-radius: 24px 24px 220px 24px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 30px 70px -22px rgba(31,42,30,0.3);
+  }
+  @media (max-width: 700px) { .about-photo-frame { border-radius: 20px 20px 130px 20px; } }
+  .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge {
+    margin-top: -46px;
+    margin-left: 24px;
+    position: relative;
+    background: var(--moss);
+    color: var(--paper);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    max-width: 240px;
+    box-shadow: 0 16px 30px rgba(31,42,30,0.18);
+  }
+  .about-badge b { display: block; font-family: 'Fraunces', serif; color: var(--gold-bright); font-size: 16px; margin-bottom: 3px; }
+  .about-desc { font-size: 16px; color: var(--ink-soft); margin-bottom: 18px; }
+  .about-desc:last-of-type { margin-bottom: 30px; }
+  .edu-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+  .edu-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 14px;
+  }
+  .edu-item::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-layout { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 50px; align-items: start; }
+  @media (max-width: 900px) { .testi-layout { grid-template-columns: 1fr; gap: 36px; } }
+  .testi-photo-frame {
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 24px 60px -20px rgba(31,42,30,0.28);
+  }
+  .testi-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-list { display: flex; flex-direction: column; gap: 22px; }
+  .testi-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    border-left: 3px solid var(--moss);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .testi-card:hover { transform: translateX(4px); box-shadow: 0 14px 34px -16px rgba(31,42,30,0.22); }
+  .testi-quote { font-family: 'Fraunces', serif; font-size: 17px; font-style: italic; line-height: 1.55; margin-bottom: 16px; }
+  .testi-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .testi-name { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--moss-deep); }
+  .testi-result { font-size: 12.5px; color: var(--clay); text-align: right; }
+
+  /* ─── CONTACT ─── */
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .contact-grid-single { grid-template-columns: 1fr; max-width: 620px; }
+  .contact-buttons { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; max-width: 360px; }
+  .contact-buttons .btn { justify-content: center; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--herb-deep);
+    color: rgba(241,236,223,0.55);
+    padding: 34px 0;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid rgba(241,236,223,0.1);
+  }
+  .footer-name { font-family: 'Fraunces', serif; color: var(--paper); font-size: 15px; margin-bottom: 6px; }
+
+  .card-icon-tilt { transition: transform 0.35s ease; }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── HEADER ─── -->
+<header class="header" id="header">
+  <a href="#hero" class="header-logo">
+    <div class="logo-mark">АП</div>
+    <div>
+      <div class="logo-name">Анна Петракова</div>
+      <div class="logo-sub">НУТРИЦИОЛОГ · АЮРВЕДА</div>
+    </div>
+  </a>
+  <a href="https://t.me/petraprolife" target="_blank" rel="noopener" class="btn btn-clay" style="padding:11px 22px; font-size:14px;">
+    Написать
+  </a>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" data-animate>Интегративная нутрициология · Аюрведа</div>
+        <h1 class="title-xl hero-title" data-animate data-delay="1">
+          Ваше здоровье — ваш самый главный актив. Управляйте им профессионально
+        </h1>
+        <p class="lede hero-sub" data-animate data-delay="2">
+          Персональный стратег в управлении энергией, здоровьем и эффективностью. Системный подход к долголетию — сочетание доказательной нутрициологии и древней мудрости Аюрведы.
+        </p>
+        <svg class="energy-line" viewBox="0 0 560 40" fill="none" xmlns="http://www.w3.org/2000/svg" data-animate data-delay="2" style="max-width:340px; margin-bottom:28px;">
+          <path d="M0,20 L36,20 L48,4 L62,36 L76,6 L90,20 L130,20 C165,20 180,4 215,20 C250,36 265,4 300,20 C335,36 370,4 405,20 C440,36 475,4 510,20 L560,20" stroke="#B5652D" stroke-width="1.6"/>
+        </svg>
+        <div class="hero-facts" data-animate data-delay="3">
+          <div class="hero-fact">Более 15 лет на руководящих постах — понимаю темп жизни CEO</div>
+          <div class="hero-fact">Дипломированный специалист Аюрведы и интегративной нутрициологии</div>
+          <div class="hero-fact">Обретите устойчивость в мире перемен</div>
+        </div>
+        <div class="hero-cta" data-animate data-delay="4">
+          <a href="https://t.me/petraprolife" target="_blank" rel="noopener" class="btn btn-clay">Записаться на аудит здоровья</a>
+          <a href="#services" class="btn btn-outline">Смотреть услуги и цены</a>
+        </div>
+      </div>
+      <div class="hero-photo-col" data-animate data-delay="2">
+        <div class="hero-photo-frame">
+          <img src="hero.jpg" alt="Анна Петракова, нутрициолог">
+        </div>
+        <div class="hero-photo-tag"><b>15+ лет</b>в бизнесе — сегодня веду клиентов к энергии и балансу</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PAIN ─── -->
+<section class="section section-card" id="pain">
+  <div class="wrap">
+    <div class="eyebrow" data-animate>Знакомая картина?</div>
+    <h2 class="title-lg" data-animate data-delay="1" style="max-width:680px;">Когда внешний успех требует слишком много внутренних ресурсов</h2>
+    <p class="lede" data-animate data-delay="2">Я знаю, как это бывает. Я прошла этот путь сама и помогу перестроить стратегию взаимодействия со своим телом.</p>
+    <div class="pain-list">
+      <div class="pain-item" data-animate data-delay="1">
+        <span class="pain-num mono">01</span>
+        <p class="pain-text">Вы достигаете целей, но чувствуете, что «батарейка» не заряжается даже после отпуска</p>
+      </div>
+      <div class="pain-item" data-animate data-delay="2">
+        <span class="pain-num mono">02</span>
+        <p class="pain-text">«Туман в голове» мешает принимать чёткие решения, концентрация падает к середине дня</p>
+      </div>
+      <div class="pain-item" data-animate data-delay="3">
+        <span class="pain-num mono">03</span>
+        <p class="pain-text">Организм даёт сбои: от проблем с ЖКТ до нарушения сна и непонятной тревожности</p>
+      </div>
+      <div class="pain-item" data-animate data-delay="4">
+        <span class="pain-num mono">04</span>
+        <p class="pain-text">Вы перепробовали диеты и чекапы, но так и не нашли систему, которая подходит именно вам</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── METHOD ─── -->
+<section class="section section-dark" id="method">
+  <div class="wrap">
+    <div class="method-intro">
+      <div>
+        <div class="eyebrow" data-animate>Синергия разума и природы</div>
+        <h2 class="title-lg" data-animate data-delay="1" style="max-width:520px; margin-bottom:0;">Мой метод — на стыке науки и традиции</h2>
+      </div>
+      <p class="method-cred" data-animate data-delay="2">15 лет на руководящих постах. Я понимаю ваш темп жизни и предложу решения, которые реально внедрить в график CEO.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card" data-animate data-delay="1">
+        <span class="method-mark mono">01 / БИОХИМИЯ</span>
+        <h3>Глубокий анализ биохимии</h3>
+        <p>Смотрим в корень: дефициты, гормональный фон, работа митохондрий. Никаких догадок — только цифры и факты</p>
+      </div>
+      <div class="method-card" data-animate data-delay="2">
+        <span class="method-mark mono">02 / АЮРВЕДА</span>
+        <h3>Аюрведический подход к дошам</h3>
+        <p>Понимание ваших природных ритмов, сезонности и того, как питание влияет на психоэмоциональное состояние</p>
+      </div>
+      <div class="method-card" data-animate data-delay="3">
+        <span class="method-mark mono">03 / ПРОТОКОЛ</span>
+        <h3>Индивидуальный протокол жизни</h3>
+        <p>Это не диета, это ваша персональная инструкция по эксплуатации организма</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SYMPTOMS ─── -->
+<section class="section" id="symptoms">
+  <div class="wrap">
+    <div class="eyebrow" data-animate>С какими запросами работаю</div>
+    <h2 class="title-lg" data-animate data-delay="1" style="max-width:640px;">Я работаю с теми, кто живёт на пределе своих ресурсов</h2>
+    <p class="lede" data-animate data-delay="2">Мы не просто исправляем показатели в анализах. Мы возвращаем ясность ума, спокойствие и то самое ощущение «вкуса жизни».</p>
+    <div class="symptom-grid" data-animate data-delay="3">
+      <div class="symptom-cell">
+        <span class="mono">Энергия</span>
+        <p>Хроническая усталость и нехватка сил</p>
+      </div>
+      <div class="symptom-cell">
+        <span class="mono">Сон и фокус</span>
+        <p>Нарушения сна и снижение концентрации внимания</p>
+      </div>
+      <div class="symptom-cell">
+        <span class="mono">ЖКТ</span>
+        <p>Проблемы с пищеварением и «туман» в голове</p>
+      </div>
+      <div class="symptom-cell">
+        <span class="mono">Гормоны</span>
+        <p>Гормональные сбои и повышенная тревожность</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES / PRICING ─── -->
+<section class="section section-card" id="services">
+  <div class="wrap">
+    <div class="eyebrow" data-animate>Направления работы</div>
+    <h2 class="title-lg" data-animate data-delay="1">Форматы консультаций</h2>
+    <p class="lede" data-animate data-delay="2">Здоровье не строится на случайных советах из интернета — это выверенный план, где каждый шаг обоснован вашей биохимией и природной конституцией.</p>
+
+    <div class="price-list" data-animate data-delay="3">
+      <div class="price-row">
+        <div>
+          <div class="price-name">Первичная консультация</div>
+          <div class="price-desc">Пошаговый план действий для решения ваших проблем — личная дорожная карта на ближайшее время</div>
+        </div>
+        <div class="price-value">2 000 ₽</div>
+        <div class="price-cta"><a href="https://t.me/petraprolife" target="_blank" rel="noopener">Записаться →</a></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Природный код по Аюрведе</div>
+          <div class="price-desc">Определение доши и настройка образа жизни — инструкция, как чувствовать себя бодрым каждый день</div>
+        </div>
+        <div class="price-value">5 000 ₽</div>
+        <div class="price-cta"><a href="https://t.me/petraprolife" target="_blank" rel="noopener">Записаться →</a></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Экспресс-диагностика</div>
+          <div class="price-desc">Быстрая помощь и расшифровка анализов для оперативного решения проблемы</div>
+        </div>
+        <div class="price-value">10 000 ₽</div>
+        <div class="price-cta"><a href="https://t.me/petraprolife" target="_blank" rel="noopener">Записаться →</a></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Стратегия восстановления</div>
+          <div class="price-desc">Аудит здоровья: глубокое погружение в биохимию и составление схем восполнения дефицитов</div>
+        </div>
+        <div class="price-value">от 15 000 ₽</div>
+        <div class="price-cta"><a href="https://t.me/petraprolife" target="_blank" rel="noopener">Записаться →</a></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">VIP-сопровождение «Максимум энергии»</div>
+          <div class="price-desc">Персональное ведение до результата — полная перезагрузка системы для тех, кто ценит время</div>
+        </div>
+        <div class="price-value">50 000 ₽</div>
+        <div class="price-cta"><a href="https://t.me/petraprolife" target="_blank" rel="noopener">Записаться →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TIMELINE ─── -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-animate>Как проходит работа</div>
+    <h2 class="title-lg" data-animate data-delay="1">Пять шагов до вашей персональной стратегии</h2>
+    <div class="timeline">
+      <div class="timeline-track"></div>
+      <div class="timeline-steps">
+        <div class="timeline-step" data-animate data-delay="1">
+          <div class="step-num">1</div>
+          <div class="step-title">Анкетирование</div>
+          <div class="step-desc">Вы принимаете решение и заполняете анкету на сайте — это старт нашей работы</div>
+        </div>
+        <div class="timeline-step" data-animate data-delay="2">
+          <div class="step-num">2</div>
+          <div class="step-title">Подготовка</div>
+          <div class="step-desc">Я анализирую данные и отвечаю письменно с вариантами сотрудничества</div>
+        </div>
+        <div class="timeline-step" data-animate data-delay="3">
+          <div class="step-num">3</div>
+          <div class="step-title">Консультация</div>
+          <div class="step-desc">Разбираем вашу ситуацию, я проверяю, что запрос в моей компетенции</div>
+        </div>
+        <div class="timeline-step" data-animate data-delay="4">
+          <div class="step-num">4</div>
+          <div class="step-title">Программа</div>
+          <div class="step-desc">Направляю PDF с пошаговыми рекомендациями: питание, режим, нутрицевтики</div>
+        </div>
+        <div class="timeline-step" data-animate data-delay="5">
+          <div class="step-num">5</div>
+          <div class="step-title">Внедрение</div>
+          <div class="step-desc">Остаюсь на связи, чтобы помочь адаптировать план под вашу жизнь</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="section section-card" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div data-animate>
+        <div class="about-photo-frame">
+          <img src="about.jpg" alt="Анна Петракова дома, за подготовкой к консультациям">
+        </div>
+        <div class="about-badge"><b>Путь длиной в 15 лет</b>от корпорации — к стратегии здоровья</div>
+      </div>
+      <div>
+        <div class="eyebrow" data-animate>Обо мне</div>
+        <h2 class="title-lg" data-animate data-delay="1">Анна Петракова</h2>
+        <p class="about-desc" data-animate data-delay="2">Более 15 лет я занимала руководящую должность в крупном холдинге. Я не понаслышке знаю, что такое график 24/7, цена высокой ответственности и жизнь в режиме постоянной многозадачности. Вместе с профессиональным успехом я получила «богатый» букет заболеваний.</p>
+        <p class="about-desc" data-animate data-delay="3">Осознание того, что «спасение утопающего — дело рук самого утопающего», стало отправной точкой моей трансформации. Сегодня я полностью поправила здоровье, научилась балансу и готова стать вашим проводником на этом пути.</p>
+        <p class="about-desc" data-animate data-delay="4">Ваше здоровье — это ваш главный и самый ценный актив. Моя задача — не «лечить симптомы», а усиливать ваш организм, делая его устойчивым к стрессам и перегрузкам.</p>
+        <div class="edu-list" data-animate data-delay="5">
+          <div class="edu-item">Диплом нутрициолога и детокс-коуча (Институт нутрициологии и детокс-коучинга)</div>
+          <div class="edu-item">Аюрведа и интегративная нутрициология — МИИН, учебный центр Юлии Крушановой</div>
+          <div class="edu-item">Сертификат Национальной аюрведической медицинской ассоциации</div>
+          <div class="edu-item">Член Международного Клуба Нутрициологов</div>
+          <div class="edu-item">Высшее экономическое образование — база для системного мышления</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow" data-animate>Что говорят клиенты</div>
+    <h2 class="title-lg" data-animate data-delay="1">Реальные истории</h2>
+    <div class="testi-layout" style="margin-top:50px;">
+      <div class="testi-photo-frame" data-animate>
+        <img src="consult.jpg" alt="Анна Петракова на консультации с клиентом">
+      </div>
+      <div class="testi-list">
+        <div class="testi-card" data-animate data-delay="1">
+          <p class="testi-quote">«Мой запрос — неконтролируемый набор веса. Незадолго до Анны я обследовалась в хорошей клинике. Список анализов, который запросила Анна, был в три раза больше, чем у врачей. А рекомендации — в десять раз подробнее: последовательные, с графиком, направленные не только на симптомы, но на причины».</p>
+          <div class="testi-foot">
+            <span class="testi-name mono">— Елена, предприниматель</span>
+            <span class="testi-result">Найдены причины набора веса, которые не увидела традиционная медицина</span>
+          </div>
+        </div>
+        <div class="testi-card" data-animate data-delay="2">
+          <p class="testi-quote">«От одного врача к другому — одна картина: совет пить статины всю жизнь. Я категорически отказывалась принять это без понимания причин. Анна сделала то, чего не делал никто: объяснила, почему холестерин высокий и что делать вместо пожизненного подавления».</p>
+          <div class="testi-foot">
+            <span class="testi-name mono">— Людмила, 50 лет</span>
+            <span class="testi-result">Отказалась от пожизненного приёма статинов</span>
+          </div>
+        </div>
+        <div class="testi-card" data-animate data-delay="3">
+          <p class="testi-quote">«Слушать Аню стала случайно — через канал. Информация кажется простой, но на деле глубокая и сложная. Никто не вложил в нас с детства культуру качественного проживания жизни. Анна помогает выстроить систему, а не просто советует «питаться правильно»».</p>
+          <div class="testi-foot">
+            <span class="testi-name mono">— Елена, руководитель</span>
+            <span class="testi-result">Системный взгляд на здоровье вместо разрозненных рекомендаций</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="section section-dark" id="contact">
+  <div class="wrap">
+    <div class="contact-grid contact-grid-single">
+      <div>
+        <div class="eyebrow" data-animate>Контакты</div>
+        <h2 class="title-lg" data-animate data-delay="1">Готовы начать свою стратегию здоровья?</h2>
+        <p class="lede" data-animate data-delay="2">Напишите в Telegram — отвечу и предложу подходящий формат работы. Также можно написать на почту или почитать канал, где я делюсь системными разборами.</p>
+        <div class="contact-buttons" data-animate data-delay="3">
+          <a href="https://t.me/petraprolife" target="_blank" rel="noopener" class="btn btn-ghost">Написать в Telegram — @petraprolife</a>
+          <a href="mailto:petraprolife@yandex.ru" class="btn btn-ghost">Написать на почту — petraprolife@yandex.ru</a>
+          <a href="https://t.me/VkusVeda" target="_blank" rel="noopener" class="btn btn-ghost">Читать канал — t.me/VkusVeda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-name">Анна Петракова</div>
+  <div>© 2026 · Нутрициолог, специалист Аюрведы · @petraprolife · petraprolife@yandex.ru</div>
+</footer>
+
+<script>
+// ─── SCROLL PROGRESS ───
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  progressBar.style.width = pct + '%';
+}, { passive: true });
+
+// ─── HEADER SCROLL ───
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── CUSTOM CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+if (window.matchMedia('(hover: hover) and (min-width: 901px)').matches) {
+  let cx = 0, cy = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+  (function animCursor() {
+    rx += (cx - rx) * 0.14;
+    ry += (cy - ry) * 0.14;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+// ─── CARD TILT (desktop only) ───
+if (window.matchMedia('(hover: hover) and (min-width: 901px)').matches) {
+  document.querySelectorAll('.method-card, .testi-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+</script>
+</body>
+</html>
